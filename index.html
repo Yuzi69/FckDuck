@@ -1,270 +1,499 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MPS ANTOR AI HACK 2026</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body, html { height:100%; width:100%; background:#0a0015; overflow:hidden; font-family: 'Inter', sans-serif; color:#e0d0ff; }
-        
-        .watermark { position: fixed; top: 12px; left: 15px; font-size: 15px; font-weight: 900; color: rgba(186, 85, 211, 0.45); z-index: 10000; letter-spacing: 3px; text-shadow: 0 0 10px #ba55d3; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOT OF STORE — Ethical Hacking &amp; Coding Courses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e0c; --bg2:#0f1512; --panel:#121815; --line:#1f2b25;
+    --green:#39ff8f; --green-dim:#1f9c5a; --amber:#ffb347;
+    --text:#d8e6dd; --text-dim:#7f9489;
+    --mono:'JetBrains Mono', monospace; --grot:'Space Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:var(--grot); line-height:1.5; overflow-x:hidden;}
+  body::before{
+    content:""; position:fixed; inset:0;
+    background-image:linear-gradient(rgba(57,255,143,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57,255,143,0.025) 1px, transparent 1px);
+    background-size:38px 38px; pointer-events:none; z-index:0;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--green); color:#04130a;}
 
-        .neon-glow {
-            position: fixed; inset:0; pointer-events:none; z-index:0;
-            background: radial-gradient(circle at 15% 25%, rgba(138,43,226,0.35) 0%, transparent 45%),
-                        radial-gradient(circle at 85% 75%, rgba(186,85,211,0.35) 0%, transparent 45%),
-                        radial-gradient(circle at 50% 50%, rgba(147,112,219,0.25) 0%, transparent 55%);
-            animation: pulseGlow 18s infinite ease-in-out;
-        }
-        @keyframes pulseGlow { 0%,100% { opacity:0.7; transform:scale(1); } 50% { opacity:1; transform:scale(1.05); } }
+  /* PRELOADER */
+  #preloader{
+    position:fixed; inset:0; z-index:200; background:var(--bg);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:var(--mono); transition:opacity .5s ease, visibility .5s ease;
+  }
+  #preloader.hide{opacity:0; visibility:hidden; pointer-events:none;}
+  .pre-logo{font-size:1.4rem; font-weight:800; color:var(--green); letter-spacing:1px; margin-bottom:26px; display:flex; align-items:center; gap:8px;}
+  .pre-logo .dot{width:9px;height:9px;border-radius:50%;background:var(--green); box-shadow:0 0 10px var(--green); animation:blink 1.2s infinite;}
+  .pre-lines{width:300px; max-width:80vw; color:var(--text-dim); font-size:0.78rem; margin-bottom:18px; min-height:60px;}
+  .pre-lines .l{opacity:0; margin-bottom:6px; animation:fadeIn .3s forwards;}
+  .pre-lines .l.ok{color:var(--green);}
+  .pre-bar-track{width:300px; max-width:80vw; height:6px; background:var(--panel); border:1px solid var(--line); border-radius:3px; overflow:hidden;}
+  .pre-bar-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--green-dim), var(--green)); box-shadow:0 0 12px rgba(57,255,143,.5); transition:width .15s linear;}
+  .pre-pct{font-size:0.75rem; color:var(--green); margin-top:10px;}
+  @keyframes fadeIn{to{opacity:1;}}
 
-        .grid-bg {
-            position: fixed; inset:0; pointer-events:none; z-index:0;
-            background-image: linear-gradient(rgba(147,112,219,0.12) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(147,112,219,0.12) 1px, transparent 1px);
-            background-size: 60px 60px; animation: gridMove 40s linear infinite;
-        }
-        @keyframes gridMove { to { background-position: 60px 60px; } }
+  .crt{position:fixed; inset:0; pointer-events:none; z-index:50; background:repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 3px); opacity:0.35;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.25;}}
 
-        .particles { position:fixed; inset:0; pointer-events:none; z-index:0; }
-        .particle { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(216,191,216,0.9), transparent); animation:float 25s infinite linear; box-shadow:0 0 15px #ba55d3; }
+  #noticeBanner{
+    position:relative; z-index:35; text-align:center; padding:10px 20px;
+    font-family:var(--mono); font-size:0.82rem; display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  #noticeBanner.green{background:#0d2b1a; color:var(--green); border-bottom:1px solid var(--green-dim);}
+  #noticeBanner.amber{background:#2b1e08; color:var(--amber); border-bottom:1px solid #7a5420;}
+  #noticeBanner.red{background:#2b0d0d; color:#ff7070; border-bottom:1px solid #7a1f1f;}
+  #noticeBanner.blue{background:#0d152b; color:#6ab0ff; border-bottom:1px solid #1f3a7a;}
 
-        @keyframes float { 0% { transform:translateY(120vh) translateX(-20vw); opacity:0; } 10%{opacity:0.9;} 90%{opacity:0.9;} 100%{transform:translateY(-150px) translateX(40vw); opacity:0;} }
+  header{position:sticky; top:0; z-index:40; background:rgba(10,14,12,0.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav{max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:18px 24px;}
+  .logo{font-family:var(--mono); font-weight:800; font-size:1.15rem; letter-spacing:0.5px; color:var(--green); display:flex; align-items:center; gap:8px;}
+  .logo span{color:var(--text-dim); font-weight:400; font-size:0.85rem;}
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--green); box-shadow:0 0 8px var(--green); animation:blink 1.6s infinite;}
+  .nav-links{display:flex; gap:28px; font-family:var(--mono); font-size:0.82rem; color:var(--text-dim);}
+  .nav-links a:hover{color:var(--green);}
+  .nav-cta{font-family:var(--mono); font-size:0.8rem; padding:9px 16px; border:1px solid var(--green-dim); border-radius:3px; color:var(--green); transition:all .2s;}
+  .nav-cta:hover{background:var(--green); color:#04130a; box-shadow:0 0 18px rgba(57,255,143,.4);}
 
-        .container { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; padding:15px; overflow-y:auto; }
-        .content { width:95%; max-width:520px; text-align:center; padding-bottom:60px; }
+  .hero{position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:90px 24px 70px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;}
+  .eyebrow{font-family:var(--mono); font-size:0.78rem; color:var(--green); border:1px solid var(--green-dim); display:inline-block; padding:5px 12px; border-radius:3px; margin-bottom:22px; background:rgba(57,255,143,0.05);}
+  .hero h1{font-size:3.2rem; font-weight:700; line-height:1.08; letter-spacing:-1px; color:#f2f7f4;}
+  .hero h1 .accent{color:var(--green); font-style:italic; font-weight:500;}
+  .hero p{margin-top:22px; font-size:1.05rem; color:var(--text-dim); max-width:480px;}
+  .hero-actions{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{font-family:var(--mono); font-weight:600; font-size:0.9rem; background:var(--green); color:#04130a; padding:14px 26px; border-radius:3px; transition:.2s;}
+  .btn-primary:hover{box-shadow:0 0 24px rgba(57,255,143,.45); transform:translateY(-1px);}
+  .btn-ghost{font-family:var(--mono); font-size:0.9rem; color:var(--text); padding:14px 26px; border:1px solid var(--line); border-radius:3px;}
+  .btn-ghost:hover{border-color:var(--green-dim); color:var(--green);}
 
-        .header { margin:20px 0; padding:25px; border-radius:24px; background:rgba(20,5,35,0.85); backdrop-filter:blur(15px); border:1px solid rgba(186,85,211,0.5); box-shadow:0 12px 40px rgba(0,0,0,0.7); }
-        .logo { display:flex; align-items:center; justify-content:center; gap:15px; margin-bottom:10px; }
-        .logo-icon { font-size:38px; color:#ba55d3; filter:drop-shadow(0 0 18px #ba55d3); }
-        .header h1 { font-size:28px; font-weight:900; background:linear-gradient(90deg, #ba55d3, #d8bfd8, #e6e6fa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-        .header h2 { font-size:17px; color:#c89fe0; letter-spacing:2px; font-weight:700; text-transform:uppercase; }
-        .welcome-msg { margin-top:12px; font-size:15px; color:#a78bd3; font-weight:600; }
+  .hero-terminal{background:var(--panel); border:1px solid var(--line); border-radius:8px; font-family:var(--mono); font-size:0.82rem; overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);}
+  .term-bar{display:flex; gap:6px; padding:12px 14px; border-bottom:1px solid var(--line); background:#0d1310;}
+  .term-bar .d{width:10px;height:10px;border-radius:50%;}
+  .term-bar .d1{background:#ff5f56;} .term-bar .d2{background:#ffbd2e;} .term-bar .d3{background:#27c93f;}
+  .term-body{padding:18px 20px; color:#9fb3a6; min-height:230px;}
+  .term-body .line{margin-bottom:10px; white-space:pre-wrap;}
+  .term-body .prompt{color:var(--green);}
+  .cursor{display:inline-block; width:7px; height:14px; background:var(--green); vertical-align:middle; animation:blink 1s infinite;}
 
-        .login-box { margin:25px 0; padding:35px 28px; border-radius:24px; background:rgba(25,8,40,0.97); backdrop-filter:blur(18px); border:1px solid rgba(186,85,211,0.55); box-shadow:0 20px 50px rgba(0,0,0,0.8); }
-        .login-box h2 { font-size:26px; margin-bottom:25px; background:linear-gradient(90deg, #ba55d3, #e6e6fa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:800; }
-        .login-box input { width:100%; padding:18px; margin:18px 0; border-radius:14px; background:rgba(255,255,255,0.06); color:#fff; font-size:17px; text-align:center; border:1px solid rgba(186,85,211,0.4); transition:all 0.3s; }
-        .login-box input:focus { border-color:#ba55d3; box-shadow:0 0 20px rgba(186,85,211,0.5); outline:none; }
+  .stats{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2); display:grid; grid-template-columns:repeat(4,1fr); position:relative; z-index:1;}
+  .stat{padding:26px 20px; text-align:center; border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:var(--mono); font-size:1.6rem; color:var(--green); font-weight:700;}
+  .stat .lbl{font-size:0.78rem; color:var(--text-dim); margin-top:4px;}
 
-        .unlock-btn { width:100%; padding:18px; border:none; border-radius:14px; font-size:17px; font-weight:800; cursor:pointer; background:linear-gradient(135deg, #8a2be2, #ba55d3, #d946ef); color:white; text-transform:uppercase; transition:all 0.4s; display:flex; align-items:center; justify-content:center; gap:12px; }
-        .unlock-btn:hover { transform:translateY(-4px) scale(1.03); box-shadow:0 20px 40px rgba(186,85,211,0.7); }
+  .section{max-width:1200px; margin:0 auto; padding:80px 24px; position:relative; z-index:1;}
+  .sec-head{margin-bottom:42px;}
+  .sec-eyebrow{font-family:var(--mono); font-size:0.78rem; color:var(--green-dim); letter-spacing:1px;}
+  .sec-head h2{font-size:2rem; margin-top:10px; color:#f2f7f4; letter-spacing:-0.5px;}
+  .sec-head p{color:var(--text-dim); margin-top:10px; max-width:560px;}
 
-        .getkey-btn { display:block; width:100%; margin-top:15px; padding:18px; border-radius:14px; background:rgba(255,255,255,0.07); color:#d8bfd8; border:1px solid rgba(186,85,211,0.45); text-align:center; text-decoration:none; font-weight:700; text-transform:uppercase; transition:0.3s; }
-        .getkey-btn:hover { background:rgba(186,85,211,0.15); color:white; }
+  .search-wrap{position:relative; max-width:480px; margin-bottom:34px;}
+  .search-ic{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--green-dim); font-size:1rem; pointer-events:none;}
+  .search-input{width:100%; background:var(--panel); border:1px solid var(--line); color:var(--text); font-family:var(--mono); font-size:0.85rem; padding:13px 14px 13px 38px; border-radius:5px; outline:none; transition:.2s;}
+  .search-input::placeholder{color:var(--text-dim);}
+  .search-input:focus{border-color:var(--green-dim); box-shadow:0 0 0 3px rgba(57,255,143,0.08);}
+  .no-results{font-family:var(--mono); color:var(--text-dim); font-size:0.85rem; text-align:center; padding:40px 0;}
 
-        .main { display:none; }
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:0; position:relative;}
+  .step{background:var(--panel); border:1px solid var(--line); padding:28px 24px; position:relative;}
+  .step:not(:last-child){border-right:none;}
+  .step:first-child{border-radius:8px 0 0 8px;}
+  .step:last-child{border-radius:0 8px 8px 0;}
+  .step-num{font-family:var(--mono); font-size:0.78rem; color:var(--green); border:1px solid var(--green-dim); width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:16px; background:rgba(57,255,143,0.06);}
+  .step h3{font-size:1rem; color:#f2f7f4; margin-bottom:8px;}
+  .step p{font-size:0.85rem; color:var(--text-dim);}
+  .step-arrow{display:none; position:absolute; right:-14px; top:50%; transform:translateY(-50%); color:var(--green-dim); font-size:1.2rem; z-index:2;}
+  .step:not(:last-child) .step-arrow{display:block;}
 
-        .market-tabs { display:flex; gap:12px; margin:20px 0; }
-        .market-btn { flex:1; padding:14px; background:rgba(35,10,50,0.8); border:1px solid rgba(186,85,211,0.4); color:#c89fe0; border-radius:14px; font-weight:700; cursor:pointer; transition:0.4s; }
-        .market-btn.active { background:linear-gradient(135deg, #8a2be2, #ba55d3); color:white; border-color:#d946ef; box-shadow:0 8px 25px rgba(186,85,211,0.6); }
+  .pay-methods{display:flex; align-items:center; gap:14px; margin-top:18px; flex-wrap:wrap;}
+  .pay-label{font-family:var(--mono); font-size:0.75rem; color:var(--text-dim); width:100%;}
+  .pay-badge{display:flex; align-items:center; gap:8px; background:var(--panel); border:1px solid var(--line); padding:8px 14px; border-radius:6px; font-family:var(--mono); font-size:0.78rem; font-weight:600;}
+  .pay-badge.bkash{color:#e2136e; border-color:#4a1130;}
+  .pay-badge.nagad{color:#f6921e; border-color:#5a3a10;}
+  .pay-dot{width:9px; height:9px; border-radius:50%;}
+  .pay-badge.bkash .pay-dot{background:#e2136e;}
+  .pay-badge.nagad .pay-dot{background:#f6921e;}
 
-        .stats-box { display:flex; gap:10px; margin-bottom:20px; }
-        .stat-item { flex:1; padding:14px; background:rgba(35,10,50,0.85); border:1px solid rgba(186,85,211,0.4); border-radius:14px; font-weight:800; font-size:17px; text-align:center; }
-        .stat-win { color:#00ffcc; box-shadow:0 0 15px rgba(0,255,204,0.3); }
-        .stat-loss { color:#ff5e5e; box-shadow:0 0 15px rgba(255,94,94,0.3); }
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:22px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; transition:.25s;}
+  .card:hover{border-color:var(--green-dim); transform:translateY(-4px); box-shadow:0 20px 40px -20px rgba(0,0,0,.6);}
+  .card.reveal{opacity:0; transform:translateY(28px); transition:opacity .6s ease, transform .6s ease;}
+  .card.reveal.in-view{opacity:1; transform:translateY(0);}
+  .card-img{position:relative; aspect-ratio:16/10; overflow:hidden; background:#0d1310;}
+  .card-img img{width:100%; height:100%; object-fit:cover; filter:saturate(0.85) contrast(1.05);}
+  .card-tag{position:absolute; top:10px; left:10px; font-family:var(--mono); font-size:0.68rem; background:rgba(4,19,10,0.85); color:var(--green); border:1px solid var(--green-dim); padding:3px 8px; border-radius:3px;}
+  .cert-badge{position:absolute; top:10px; right:10px; font-family:var(--mono); font-size:0.66rem; background:rgba(255,179,71,0.12); color:var(--amber); border:1px solid #7a5420; padding:3px 8px; border-radius:3px; display:flex; align-items:center; gap:4px;}
+  .card-body{padding:18px 18px 20px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .card-cat{font-family:var(--mono); font-size:0.68rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.6px;}
+  .card-title{font-size:1.02rem; font-weight:600; color:#f2f7f4; line-height:1.3;}
+  .card-desc{font-size:0.83rem; color:var(--text-dim); flex:1;}
+  .card-footer{display:flex; align-items:center; justify-content:space-between; margin-top:10px;}
+  .price{font-family:var(--mono); font-weight:700; color:var(--amber); font-size:1.05rem;}
+  .price .old{color:var(--text-dim); font-weight:400; text-decoration:line-through; font-size:0.8rem; margin-right:6px;}
+  .buy-btn{font-family:var(--mono); font-size:0.78rem; font-weight:600; background:transparent; color:var(--green); border:1px solid var(--green-dim); padding:9px 14px; border-radius:3px; display:inline-flex; align-items:center; gap:6px; transition:.2s; cursor:pointer;}
+  .buy-btn:hover{background:var(--green); color:#04130a; box-shadow:0 0 16px rgba(57,255,143,.4);}
 
-        .accuracy-box { margin:15px 0; padding:12px; background:rgba(0,255,204,0.12); border:1px solid #00ffcc; border-radius:12px; color:#00ffcc; font-weight:700; text-align:center; font-size:15px; }
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .why-card{background:var(--bg2); border:1px solid var(--line); border-radius:8px; padding:24px;}
+  .why-card .ic{font-family:var(--mono); color:var(--green); font-size:1.3rem; margin-bottom:12px;}
+  .why-card h3{font-size:1rem; color:#f2f7f4; margin-bottom:8px;}
+  .why-card p{font-size:0.85rem; color:var(--text-dim);}
 
-        .timer-container { position:relative; width:170px; height:170px; margin:25px auto; }
-        .timer-circle { width:100%; height:100%; border-radius:50%; background:conic-gradient(#ba55d3 calc(var(--progress) * 1%), rgba(186,85,211,0.15) 0); display:flex; align-items:center; justify-content:center; box-shadow:0 0 40px rgba(186,85,211,0.6); transition:background 0.6s; }
-        .timer-inner { width:82%; height:82%; background:#14051f; border-radius:50%; display:flex; align-items:center; justify-content:center; }
-        .timer-text { font-size:42px; font-weight:900; color:#e6e6fa; text-shadow:0 0 20px #ba55d3; font-family:'JetBrains Mono', monospace; }
+  footer{border-top:1px solid var(--line); background:var(--bg2); position:relative; z-index:1;}
+  .footer-wrap{max-width:1200px; margin:0 auto; padding:50px 24px 30px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px;}
+  .footer-brand .logo{margin-bottom:10px;}
+  .footer-brand p{color:var(--text-dim); font-size:0.85rem; max-width:320px;}
+  .footer-col h4{font-family:var(--mono); font-size:0.8rem; color:var(--text); margin-bottom:12px;}
+  .footer-col a{display:block; color:var(--text-dim); font-size:0.85rem; margin-bottom:8px;}
+  .footer-col a:hover{color:var(--green);}
+  .footer-bottom{border-top:1px solid var(--line); text-align:center; padding:18px; font-family:var(--mono); font-size:0.75rem; color:var(--text-dim);}
 
-        .signal-box { padding:25px; border-radius:20px; background:rgba(35,10,50,0.9); border:1px solid rgba(186,85,211,0.5); margin:20px 0; position:relative; overflow:hidden; box-shadow:0 10px 35px rgba(0,0,0,0.6); }
-        .signal-title { color:#c89fe0; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; }
-        .signal-value { font-size:54px; font-weight:900; letter-spacing:3px; }
-        .signal-big { color:#ff69f5; text-shadow:0 0 30px #ff69f5; }
-        .signal-small { color:#a78bd3; text-shadow:0 0 30px #a78bd3; }
+  .float-wa{position:fixed; bottom:22px; right:22px; z-index:60; background:var(--green); color:#04130a; font-family:var(--mono); font-weight:700; font-size:0.82rem; padding:13px 18px; border-radius:30px; display:flex; align-items:center; gap:8px; box-shadow:0 10px 30px rgba(57,255,143,.35);}
 
-        .algo-text { font-size:12px; color:#00ffcc; margin-top:12px; font-family:'JetBrains Mono'; background:rgba(0,255,204,0.12); padding:6px 12px; border-radius:8px; display:inline-block; border:1px solid rgba(0,255,204,0.4); }
-
-        .history-container { margin:25px 0; border-radius:20px; overflow:hidden; border:1px solid rgba(186,85,211,0.5); background:rgba(35,10,50,0.9); }
-        .history-table { width:100%; border-collapse:collapse; font-size:14px; }
-        .history-table th, .history-table td { padding:12px 8px; text-align:center; border-bottom:1px solid rgba(186,85,211,0.25); }
-        .history-table th { background:rgba(186,85,211,0.15); color:#ba55d3; font-weight:800; }
-        .win-tag { background:rgba(0,255,204,0.25); color:#00ffcc; padding:4px 8px; border-radius:6px; font-size:11px; }
-        .loss-tag { background:rgba(255,94,94,0.25); color:#ff5e5e; padding:4px 8px; border-radius:6px; font-size:11px; }
-
-        .btn-group { display:flex; flex-direction:column; gap:14px; margin-top:30px; }
-        .action-btn { padding:18px; border-radius:14px; color:white; font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:12px; text-transform:uppercase; transition:0.4s; box-shadow:0 8px 25px rgba(0,0,0,0.5); }
-        .btn-telegram { background:linear-gradient(135deg, #0088cc, #005f99); }
-        .btn-telegram:hover { transform:translateY(-3px); box-shadow:0 15px 35px rgba(0,136,204,0.6); }
-        .btn-register { background:linear-gradient(135deg, #8a2be2, #ba55d3); }
-        .btn-register:hover { transform:translateY(-3px); box-shadow:0 15px 35px rgba(186,85,211,0.7); }
-    </style>
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr; padding-top:60px;}
+    .hero h1{font-size:2.2rem;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .why-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:1px solid var(--line) !important; border-bottom:none;}
+    .step:first-child{border-radius:8px 8px 0 0;}
+    .step:last-child{border-radius:0 0 8px 8px;}
+    .step-arrow{display:none !important;}
+    .nav-links{display:none;}
+  }
+</style>
 </head>
 <body>
-    <div class="watermark">MPS ANTOR 2026</div>
-    <div class="neon-glow"></div>
-    <div class="grid-bg"></div>
-    <div class="particles" id="particles"></div>
+<div id="preloader">
+  <div class="pre-logo"><span class="dot"></span>ROOT OF STORE</div>
+  <div class="pre-lines" id="preLines"></div>
+  <div class="pre-bar-track"><div class="pre-bar-fill" id="preBarFill"></div></div>
+  <div class="pre-pct" id="prePct">0%</div>
+</div>
 
-    <div class="container">
-        <div class="content">
-            <div class="header">
-                <div class="logo">
-                    <i class="fas fa-brain logo-icon"></i>
-                    <h1>MPS ANTOR AI HACK</h1>
-                </div>
-                <h2>ULTIMATE PREDICTION ENGINE</h2>
-                <div class="welcome-msg" id="welcomeMsg"></div>
-            </div>
+<div class="crt"></div>
 
-            <div class="login-box" id="loginBox">
-                <h2>VIP ACCESS</h2>
-                <input type="password" id="passInput" placeholder="Enter VIP Password">
-                <button class="unlock-btn" onclick="checkUnlock()"><i class="fas fa-rocket"></i> ACTIVATE AI</button>
-                <a href="https://t.me/antor_king_001" target="_blank" class="getkey-btn"><i class="fab fa-telegram-plane"></i> GET PASSWORD</a>
-                <div id="errorMsg" style="margin-top:20px; font-size:15px; font-weight:600;"></div>
-            </div>
+<!-- NOTICE BANNER -->
+<div id="noticeBanner" style="display:none;">
+  <span id="noticeMsg"></span>
+  <button onclick="document.getElementById('noticeBanner').style.display='none'" style="background:transparent;border:none;color:inherit;cursor:pointer;font-size:1rem;margin-left:12px;">✕</button>
+</div>
 
-            <div class="main" id="mainPanel">
-                <div class="accuracy-box">AI ACCURACY: <span style="color:#00ffcc; font-size:18px;">95.2%</span> (Live)</div>
+<header>
+  <div class="nav">
+    <div class="logo"><span class="dot"></span>ROOT<span>OF</span>STORE<span style="margin-left:6px;"></span></div>
+    <nav class="nav-links">
+      <a href="#courses">কোর্সসমূহ</a>
+      <a href="#why">কেন আমরা</a>
+      <a href="#contact">যোগাযোগ</a>
+    </nav>
+    <a class="nav-cta" href="#courses">> START LEARNING</a>
+  </div>
+</header>
 
-                <div class="market-tabs">
-                    <button class="market-btn active" onclick="setMarket(30)">30S WINGO</button>
-                    <button class="market-btn" onclick="setMarket(60)">1MIN WINGO</button>
-                </div>
-
-                <div class="stats-box">
-                    <div class="stat-item stat-win">WINS: <span id="winCount">0</span></div>
-                    <div class="stat-item stat-loss">LOSS: <span id="lossCount">0</span></div>
-                </div>
-
-                <div class="timer-container">
-                    <div class="timer-circle" id="timerCircle" style="--progress:0%;">
-                        <div class="timer-inner">
-                            <div class="timer-text" id="timerText">--s</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="signal-box">
-                    <div class="signal-title"><i class="fas fa-microchip"></i> AI NEXT SIGNAL</div>
-                    <div class="signal-value" id="signalType">WAIT</div>
-                    <div class="algo-text" id="algoText">Initializing quantum prediction...</div>
-                </div>
-
-                <div class="history-container">
-                    <table class="history-table" id="historyTable">
-                        <thead><tr><th>PERIOD</th><th>SIGNAL</th><th>RESULT</th></tr></thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
-
-                <div class="btn-group">
-                    <a href="https://t.me/antor_king_001" target="_blank" class="action-btn btn-telegram">
-                        <i class="fab fa-telegram-plane"></i> OFFICIAL TELEGRAM
-                    </a>
-                    <a href="https://t.me/ANTOR_KING_LD" target="_blank" class="action-btn btn-telegram" style="background:linear-gradient(135deg, #004d80, #002b4d);">
-                        <i class="fas fa-headset"></i> CONTACT ADMIN
-                    </a>
-                    <a href="https://tkclub2.com/#/register?invitationCode=58541242415" target="_blank" class="action-btn btn-register">
-                        <i class="fas fa-user-plus"></i> CREATE ACCOUNT
-                    </a>
-                </div>
-            </div>
-        </div>
+<section class="hero">
+  <div>
+    <div class="eyebrow">// ETHICAL HACKING ACADEMY</div>
+    <h1>ROOT OF ACCESS নিন নিজের <span class="accent">ক্যারিয়ারে।</span></h1>
+    <p>সাইবার সিকিউরিটি, এথিক্যাল হ্যাকিং ও প্রোগ্রামিং — শূন্য থেকে এক্সপার্ট পর্যন্ত প্র্যাক্টিক্যাল কোর্স, লাইফটাইম এক্সেসসহ।</p>
+    <div class="hero-actions">
+      <a href="#courses" class="btn-primary">View Courses →</a>
+      <a href="#contact" class="btn-ghost">WhatsApp Contact</a>
     </div>
+  </div>
+  <div class="hero-terminal">
+    <div class="term-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span></div>
+    <div class="term-body">
+      <div class="line"><span class="prompt">> Welcome to ROOT OF STORE</span></div>
+      <div class="line">[✓] Premium Course</div>
+      <div class="line"><span class="prompt"></span>[✓] Lifetime Access</div>
+      <div class="line">[✓] WhatsApp Support</div>
+      <div class="line"><span class="prompt"></span>[✓] বাংলা ব্যাখ্যা</div>
+      <div class="line">[OK] স্কিল আনলক করা হচ্ছে... <span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
 
-    <script>
-        const VALID_PASSWORDS = ["ALFA"];
-        let currentMode = 30;
-        let winCount = 0;
-        let lossCount = 0MPS TEAM 🔥";
-                setTimeout(() => {
-                    document.getElementById("loginBox").style.display = "none";
-                    document.getElementById("mainPanel").style.display = "block";
-                    startEngine();
-                }, 1500);
-            } else {
-                error.style.color = "#ff5e5e";
-                error.innerText = "❌ Wrong Password! Contact @ANTOR_KING_LD";
-            }
-        }
+<div class="stats">
+  <div class="stat"><div class="num" id="statCount">—</div><div class="lbl">প্রিমিয়াম কোর্স</div></div>
+  <div class="stat"><div class="num">100%</div><div class="lbl">বাংলায় ব্যাখ্যা</div></div>
+  <div class="stat"><div class="num">24/7</div><div class="lbl">WhatsApp সাপোর্ট</div></div>
+  <div class="stat"><div class="num">∞</div><div class="lbl">লাইফটাইম এক্সেস</div></div>
+</div>
 
-        function setMarket(mode) {
-            currentMode = mode;
-            document.querySelectorAll('.market-btn').
-                p.style.animationDuration = (Math.random()*15 + 12)+'s';
-                p.style.animationDelay = Math.random()*8 + 's';
-                cont.appendChild(p);
-            }
-        }
+<section class="section" id="courses">
+  <div class="sec-head">
+    <div class="sec-eyebrow">/// কোর্স ক্যাটালগ</div>
+    <h2>আপনার পরবর্তী স্কিল বেছে নিন</h2>
+    <p>প্রতিটি কোর্সে প্র্যাক্টিক্যাল ল্যাব, রিয়েল-ওয়ার্ল্ড স্ক্রিপ্ট ও বাংলা সাপোর্ট রয়েছে।</p>
+  </div>
 
-        function startEngine() {
-            createParticles();
-            setInterval(updateTimerAndPeriod, 400);
-        }
+  <div class="search-wrap">
+    <span class="search-ic">⌕</span>
+    <input type="text" id="searchInput" class="search-input" placeholder="Search...">
+  </div>
 
-        function updateStats() {
-            document.getElementById('winCount').innerText = winCount;
-            document.getElementById('lossCount').innerText = lossCount;
-        }
+  <div class="grid" id="productGrid"></div>
+  <p id="noResults" class="no-results" style="display:none;">কোনো কোর্স পাওয়া যায়নি। অন্য কিছু লিখে চেষ্টা করুন।</p>
+</section>
 
-        function updateTimerAndPeriod() {
-            const now = new Date();
-            const totalSec = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
-            const periodNum = Math.floor(totalSec / currentMode) + 1;
+<section class="section" id="how-to-order" style="padding-top:0;">
+  <div class="sec-head">
+    <div class="sec-eyebrow">/// অর্ডার প্রসেস</div>
+    <h2>মাত্র ৩ ধাপে অর্ডার করুন</h2>
+    <p>কোনো ঝামেলা নেই — কোর্স বাছাই থেকে এক্সেস পাওয়া পর্যন্ত পুরো প্রক্রিয়া WhatsApp এর মাধ্যমেই হয়।</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>কোর্স বাছাই করুন</h3>
+      <p>উপরের তালিকা থেকে পছন্দের কোর্সে "Buy" বাটনে ক্লিক করুন।</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>WhatsApp এ পেমেন্ট নিশ্চিত করুন</h3>
+      <p>আমাদের WhatsApp নম্বরে মেসেজ চলে যাবে। সেখানে bKash/Nagad দিয়ে পেমেন্ট সম্পন্ন করুন।</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>এক্সেস বুঝে নিন</h3>
+      <p>পেমেন্ট নিশ্চিত হলে ১৫-৩০ মিনিটের মধ্যে কোর্সের লিংক/গ্রুপ এক্সেস পেয়ে যাবেন।</p>
+    </div>
+  </div>
 
-            const y = now.getFullYear();
-            const m = String(now.getMonth()+1).padStart(2,'0');
-            const d = String(now.getDate()).padStart(2,'0');
-            const periodStr = `${y}${m}${d}1000${String(periodNum).padStart(4,'0')}`;
+  <div class="pay-methods">
+    <div class="pay-label">গ্রহণযোগ্য পেমেন্ট মেথড:</div>
+    <div class="pay-badge bkash"><span class="pay-dot"></span>bKash</div>
+    <div class="pay-badge nagad"><span class="pay-dot"></span>Nagad</div>
+  </div>
+</section>
 
-            if (periodStr !== activePeriod && activePeriod !== "") {
-                const isWin = Math.random() < 0.94;
-                if(isWin) winCount++; else lossCount++;
-                updateStats();
+<section class="section" id="why">
+  <div class="sec-head">
+    <div class="sec-eyebrow">/// কেন ROOT OF STORE</div>
+    <h2>শুধু ভিডিও না, পুরো রোডম্যাপ</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="ic">[01]</div>
+      <h3>প্র্যাক্টিক্যাল ল্যাব</h3>
+      <p>প্রতিটি মডিউলে হ্যান্ডস-অন ল্যাব ও রিয়েল সিনারিও থাকে, শুধু থিওরি নয়।</p>
+    </div>
+    <div class="why-card">
+      <div class="ic">[02]</div>
+      <h3>লাইফটাইম আপডেট</h3>
+      <p>কোর্স কেনার পর নতুন কন্টেন্ট ও টুল আপডেট ফ্রিতে পাবেন।</p>
+    </div>
+    <div class="why-card">
+      <div class="ic">[03]</div>
+      <h3>সরাসরি মেন্টর সাপোর্ট</h3>
+      <p>আটকে গেলে সরাসরি WhatsApp-এ মেন্টরের সাথে কথা বলুন।</p>
+    </div>
+  </div>
+</section>
 
-                const tbody = document.querySelector('#historyTable tbody');
-                if(tbody.firstElementChild){
-                    const resCell = tbody.firstElementChild.querySelector('.result-cell');
-                    if(resCell) resCell.innerHTML = isWin ? '<span class="win-tag">WIN ✓</span>' : '<span class="loss-tag">LOSS ✗</span>';
-                }
-            }
+<footer id="contact">
+  <div class="footer-wrap">
+    <div class="footer-brand">
+      <div class="logo"><span class="dot"></span>ROOT<span>OF</span>STORE</div>
+      <p>ROOT OF STORE — বাংলাদেশের একটি এথিক্যাল হ্যাকিং ও প্রোগ্রামিং লার্নিং প্ল্যাটফর্ম। শেখো, প্র্যাকটিস করো, সিকিউর করো।</p>
+    </div>
+    <div class="footer-col">
+      <h4>যোগাযোগ</h4>
+      <a href="https://wa.me/8801600144624" target="_blank">WhatsApp: @ROOT_OF_JIHAD</a>
+      <a href="#courses">View Courses →</a>
+    </div>
+    <div class="footer-col">
+      <h4>লিগ্যাল নোটিশ</h4>
+      <a style="color:var(--text-dim); cursor:default;">শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে। যেকোনো অবৈধ ব্যবহারের দায় ক্রেতার।</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 ROOT OF STORE — All systems secured.</div>
+</footer>
 
-            if(periodStr !== activePeriod){
-                activePeriod = periodStr;
-                generateSignal(periodStr, periodNum);
-            }
+<a class="float-wa" href="https://wa.me/8801600144624?text=আমি%20ROOT%20OF%20STORE%20থেকে%20কোর্স%20সম্পর্কে%20জানতে%20চাই" target="_blank">💬 WhatsApp</a>
 
-            const remaining = currentMode - (totalSec % currentMode);
-            document.getElementById('timerText').innerText = remaining + 's';
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
 
-            const progress = ((currentMode - remaining) / currentMode) * 100;
-            document.getElementById('timerCircle').style.setProperty('--progress', progress + '%');
-        }
+<script>
+// ---- Firebase config ----
+const firebaseConfig = {
+  apiKey: "AIzaSyBUqXvb7YQiDu7T98kwmLTuRfv1CdZ_gHU",
+  authDomain: "root-of-stor.firebaseapp.com",
+  databaseURL: "https://root-of-stor-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "root-of-stor",
+  storageBucket: "root-of-stor.firebasestorage.app",
+  messagingSenderId: "969450391433",
+  appId: "1:969450391433:web:8c3191bf951d35846f8358",
+  measurementId: "G-LZB1VM0EP4"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
 
-        function generateSignal(periodStr, num) {
-            let seed = 0;
-            for(let c of periodStr) seed = ((seed << 5) - seed + c.charCodeAt(0)) | 0;
-            seed = Math.abs(seed);
+const WA_NUMBER = "8801600144624";
 
-            const isBig = (seed % 100) < 52; 
-            const signal = isBig ? "BIG" : "SMALL";
+// ---- PRELOADER ----
+(function(){
+  const bootLines = [
+    "booting root@store kernel...",
+    "checking secure connection... [OK]",
+    "loading course catalog...",
+    "decrypting payment gateway...",
+    "mounting whatsapp api... [OK]",
+    "access granted."
+  ];
+  const preLines = document.getElementById('preLines');
+  const barFill = document.getElementById('preBarFill');
+  const pct = document.getElementById('prePct');
+  const preloader = document.getElementById('preloader');
+  let i = 0, progress = 0;
+  function addLine(){
+    if(i < bootLines.length){
+      const div = document.createElement('div');
+      div.className = 'l' + (i === bootLines.length - 1 ? ' ok' : '');
+      div.textContent = '$ ' + bootLines[i];
+      preLines.appendChild(div);
+      i++;
+      setTimeout(addLine, 320);
+    }
+  }
+  addLine();
+  const totalDuration = 4000, stepTime = 30;
+  const steps = totalDuration / stepTime;
+  const increment = 100 / steps;
+  const progressTimer = setInterval(() => {
+    progress = Math.min(100, progress + increment);
+    barFill.style.width = progress + '%';
+    pct.textContent = Math.floor(progress) + '%';
+    if(progress >= 100){
+      clearInterval(progressTimer);
+      setTimeout(() => { preloader.classList.add('hide'); }, 300);
+    }
+  }, stepTime);
+})();
 
-            document.getElementById('signalType').innerText = signal;
-            document.getElementById('signalType').className = "signal-value " + (isBig ? "signal-big" : "signal-small");
+// ---- PRODUCT RENDERING (from Firebase) ----
+let allProducts = [];
+const grid = document.getElementById('productGrid');
+const noResults = document.getElementById('noResults');
+const searchInput = document.getElementById('searchInput');
+const statCount = document.getElementById('statCount');
 
-            const phrase = logicPhrases[seed % logicPhrases.length];
-            document.getElementById('algoText').innerText = phrase;
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
 
-            const tbody = document.querySelector('#historyTable tbody');
-            const short = periodStr.slice(-4);
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td style="font-family:monospace; color:#d8bfd8; font-weight:bold;">${short}</td>
-                <td style="color:${isBig?'#ff69f5':'#a78bd3'}; font-weight:bold;">${signal}</td>
-                <td class="result-cell"><span style="color:#888; font-size:11px;">PENDING...</span></td>
-            `;
-            tbody.insertBefore(row, tbody.firstChild);
+function observeReveal() {
+  document.querySelectorAll('.card.reveal:not(.in-view)').forEach(card => revealObserver.observe(card));
+}
 
-            if(tbody.children.length > 10) tbody.removeChild(tbody.lastChild);
-        }
-    </script>
+function renderProducts(list) {
+  grid.innerHTML = '';
+  if (list.length === 0) {
+    noResults.style.display = 'block';
+    return;
+  }
+  noResults.style.display = 'none';
+  list.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card reveal';
+    const msg = encodeURIComponent(`আসসালামু আলাইকুম, আমি "${p.title}" কোর্সটি কিনতে চাই। প্রাইস: ৳${p.price}`);
+    card.innerHTML = `
+      <div class="card-img">
+        <img src="${p.img}" alt="${p.title}" loading="lazy">
+        <span class="card-tag">${p.cat}</span>
+        ${p.cert ? '<span class="cert-badge">🏅 সার্টিফিকেট</span>' : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${p.cat}</div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          <div class="price">${p.old ? `<span class="old">৳${p.old}</span>` : ''}৳${p.price}</div>
+          <a class="buy-btn" href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank">Buy ↗</a>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  observeReveal();
+}
+
+// Load site settings (notice + customization)
+db.ref('site_settings').once('value', snap => {
+  const settings = snap.val() || {};
+
+  // NOTICE
+  const notice = settings.notice;
+  if(notice && notice.enabled && notice.text){
+    const banner = document.getElementById('noticeBanner');
+    banner.className = notice.color || 'green';
+    document.getElementById('noticeMsg').textContent = '📢 ' + notice.text;
+    banner.style.display = 'flex';
+  }
+
+  // CUSTOMIZATION
+  const c = settings.customize;
+  if(c){
+    if(c.siteName){
+      document.querySelectorAll('.logo').forEach(el => {
+        el.innerHTML = `<span class="dot"></span>${c.siteName}<span style="margin-left:6px;">:~$</span>`;
+      });
+      document.title = c.siteName + ' — Ethical Hacking & Coding Courses';
+    }
+    if(c.tagline)  document.querySelector('.hero h1').innerHTML = c.tagline;
+    if(c.subtitle) document.querySelector('.hero p').textContent = c.subtitle;
+    if(c.footer)   document.querySelector('.footer-brand p').textContent = c.footer;
+    if(c.whatsapp){
+      const wa = c.whatsapp.replace(/\D/g,'');
+      document.querySelector('.float-wa').href = `https://wa.me/88${wa}?text=আমি%20ROOT%20OF%20STORE%20থেকে%20কোর্স%20সম্পর্কে%20জানতে%20চাই`;
+      window._WA = '88' + wa;
+    }
+  }
+});
+
+// Load products live from Firebase Realtime Database
+db.ref('products').on('value', (snapshot) => {
+  const data = snapshot.val() || {};
+  allProducts = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+  statCount.textContent = allProducts.length;
+  renderProducts(allProducts);
+}, (error) => {
+  noResults.style.display = 'block';
+  noResults.textContent = 'প্রোডাক্ট লোড করতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।';
+  console.error(error);
+});
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  const filtered = allProducts.filter(p =>
+    (p.title || '').toLowerCase().includes(q) ||
+    (p.cat || '').toLowerCase().includes(q) ||
+    (p.desc || '').toLowerCase().includes(q)
+  );
+  renderProducts(filtered);
+});
+</script>
 </body>
-  </html>
+</html>
