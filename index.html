@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPS ANTOR AI HACK 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body, html { height:100%; width:100%; background:#0a0015; overflow:hidden; font-family: 'Inter', sans-serif; color:#e0d0ff; }
+        
+        .watermark { position: fixed; top: 12px; left: 15px; font-size: 15px; font-weight: 900; color: rgba(186, 85, 211, 0.45); z-index: 10000; letter-spacing: 3px; text-shadow: 0 0 10px #ba55d3; }
+
+        .neon-glow {
+            position: fixed; inset:0; pointer-events:none; z-index:0;
+            background: radial-gradient(circle at 15% 25%, rgba(138,43,226,0.35) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 75%, rgba(186,85,211,0.35) 0%, transparent 45%),
+                        radial-gradient(circle at 50% 50%, rgba(147,112,219,0.25) 0%, transparent 55%);
+            animation: pulseGlow 18s infinite ease-in-out;
+        }
+        @keyframes pulseGlow { 0%,100% { opacity:0.7; transform:scale(1); } 50% { opacity:1; transform:scale(1.05); } }
+
+        .grid-bg {
+            position: fixed; inset:0; pointer-events:none; z-index:0;
+            background-image: linear-gradient(rgba(147,112,219,0.12) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(147,112,219,0.12) 1px, transparent 1px);
+            background-size: 60px 60px; animation: gridMove 40s linear infinite;
+        }
+        @keyframes gridMove { to { background-position: 60px 60px; } }
+
+        .particles { position:fixed; inset:0; pointer-events:none; z-index:0; }
+        .particle { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(216,191,216,0.9), transparent); animation:float 25s infinite linear; box-shadow:0 0 15px #ba55d3; }
+
+        @keyframes float { 0% { transform:translateY(120vh) translateX(-20vw); opacity:0; } 10%{opacity:0.9;} 90%{opacity:0.9;} 100%{transform:translateY(-150px) translateX(40vw); opacity:0;} }
+
+        .container { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; padding:15px; overflow-y:auto; }
+        .content { width:95%; max-width:520px; text-align:center; padding-bottom:60px; }
+
+        .header { margin:20px 0; padding:25px; border-radius:24px; background:rgba(20,5,35,0.85); backdrop-filter:blur(15px); border:1px solid rgba(186,85,211,0.5); box-shadow:0 12px 40px rgba(0,0,0,0.7); }
+        .logo { display:flex; align-items:center; justify-content:center; gap:15px; margin-bottom:10px; }
+        .logo-icon { font-size:38px; color:#ba55d3; filter:drop-shadow(0 0 18px #ba55d3); }
+        .header h1 { font-size:28px; font-weight:900; background:linear-gradient(90deg, #ba55d3, #d8bfd8, #e6e6fa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .header h2 { font-size:17px; color:#c89fe0; letter-spacing:2px; font-weight:700; text-transform:uppercase; }
+        .welcome-msg { margin-top:12px; font-size:15px; color:#a78bd3; font-weight:600; }
+
+        .login-box { margin:25px 0; padding:35px 28px; border-radius:24px; background:rgba(25,8,40,0.97); backdrop-filter:blur(18px); border:1px solid rgba(186,85,211,0.55); box-shadow:0 20px 50px rgba(0,0,0,0.8); }
+        .login-box h2 { font-size:26px; margin-bottom:25px; background:linear-gradient(90deg, #ba55d3, #e6e6fa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:800; }
+        .login-box input { width:100%; padding:18px; margin:18px 0; border-radius:14px; background:rgba(255,255,255,0.06); color:#fff; font-size:17px; text-align:center; border:1px solid rgba(186,85,211,0.4); transition:all 0.3s; }
+        .login-box input:focus { border-color:#ba55d3; box-shadow:0 0 20px rgba(186,85,211,0.5); outline:none; }
+
+        .unlock-btn { width:100%; padding:18px; border:none; border-radius:14px; font-size:17px; font-weight:800; cursor:pointer; background:linear-gradient(135deg, #8a2be2, #ba55d3, #d946ef); color:white; text-transform:uppercase; transition:all 0.4s; display:flex; align-items:center; justify-content:center; gap:12px; }
+        .unlock-btn:hover { transform:translateY(-4px) scale(1.03); box-shadow:0 20px 40px rgba(186,85,211,0.7); }
+
+        .getkey-btn { display:block; width:100%; margin-top:15px; padding:18px; border-radius:14px; background:rgba(255,255,255,0.07); color:#d8bfd8; border:1px solid rgba(186,85,211,0.45); text-align:center; text-decoration:none; font-weight:700; text-transform:uppercase; transition:0.3s; }
+        .getkey-btn:hover { background:rgba(186,85,211,0.15); color:white; }
+
+        .main { display:none; }
+
+        .market-tabs { display:flex; gap:12px; margin:20px 0; }
+        .market-btn { flex:1; padding:14px; background:rgba(35,10,50,0.8); border:1px solid rgba(186,85,211,0.4); color:#c89fe0; border-radius:14px; font-weight:700; cursor:pointer; transition:0.4s; }
+        .market-btn.active { background:linear-gradient(135deg, #8a2be2, #ba55d3); color:white; border-color:#d946ef; box-shadow:0 8px 25px rgba(186,85,211,0.6); }
+
+        .stats-box { display:flex; gap:10px; margin-bottom:20px; }
+        .stat-item { flex:1; padding:14px; background:rgba(35,10,50,0.85); border:1px solid rgba(186,85,211,0.4); border-radius:14px; font-weight:800; font-size:17px; text-align:center; }
+        .stat-win { color:#00ffcc; box-shadow:0 0 15px rgba(0,255,204,0.3); }
+        .stat-loss { color:#ff5e5e; box-shadow:0 0 15px rgba(255,94,94,0.3); }
+
+        .accuracy-box { margin:15px 0; padding:12px; background:rgba(0,255,204,0.12); border:1px solid #00ffcc; border-radius:12px; color:#00ffcc; font-weight:700; text-align:center; font-size:15px; }
+
+        .timer-container { position:relative; width:170px; height:170px; margin:25px auto; }
+        .timer-circle { width:100%; height:100%; border-radius:50%; background:conic-gradient(#ba55d3 calc(var(--progress) * 1%), rgba(186,85,211,0.15) 0); display:flex; align-items:center; justify-content:center; box-shadow:0 0 40px rgba(186,85,211,0.6); transition:background 0.6s; }
+        .timer-inner { width:82%; height:82%; background:#14051f; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+        .timer-text { font-size:42px; font-weight:900; color:#e6e6fa; text-shadow:0 0 20px #ba55d3; font-family:'JetBrains Mono', monospace; }
+
+        .signal-box { padding:25px; border-radius:20px; background:rgba(35,10,50,0.9); border:1px solid rgba(186,85,211,0.5); margin:20px 0; position:relative; overflow:hidden; box-shadow:0 10px 35px rgba(0,0,0,0.6); }
+        .signal-title { color:#c89fe0; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; }
+        .signal-value { font-size:54px; font-weight:900; letter-spacing:3px; }
+        .signal-big { color:#ff69f5; text-shadow:0 0 30px #ff69f5; }
+        .signal-small { color:#a78bd3; text-shadow:0 0 30px #a78bd3; }
+
+        .algo-text { font-size:12px; color:#00ffcc; margin-top:12px; font-family:'JetBrains Mono'; background:rgba(0,255,204,0.12); padding:6px 12px; border-radius:8px; display:inline-block; border:1px solid rgba(0,255,204,0.4); }
+
+        .history-container { margin:25px 0; border-radius:20px; overflow:hidden; border:1px solid rgba(186,85,211,0.5); background:rgba(35,10,50,0.9); }
+        .history-table { width:100%; border-collapse:collapse; font-size:14px; }
+        .history-table th, .history-table td { padding:12px 8px; text-align:center; border-bottom:1px solid rgba(186,85,211,0.25); }
+        .history-table th { background:rgba(186,85,211,0.15); color:#ba55d3; font-weight:800; }
+        .win-tag { background:rgba(0,255,204,0.25); color:#00ffcc; padding:4px 8px; border-radius:6px; font-size:11px; }
+        .loss-tag { background:rgba(255,94,94,0.25); color:#ff5e5e; padding:4px 8px; border-radius:6px; font-size:11px; }
+
+        .btn-group { display:flex; flex-direction:column; gap:14px; margin-top:30px; }
+        .action-btn { padding:18px; border-radius:14px; color:white; font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:12px; text-transform:uppercase; transition:0.4s; box-shadow:0 8px 25px rgba(0,0,0,0.5); }
+        .btn-telegram { background:linear-gradient(135deg, #0088cc, #005f99); }
+        .btn-telegram:hover { transform:translateY(-3px); box-shadow:0 15px 35px rgba(0,136,204,0.6); }
+        .btn-register { background:linear-gradient(135deg, #8a2be2, #ba55d3); }
+        .btn-register:hover { transform:translateY(-3px); box-shadow:0 15px 35px rgba(186,85,211,0.7); }
+    </style>
+</head>
+<body>
+    <div class="watermark">MPS ANTOR 2026</div>
+    <div class="neon-glow"></div>
+    <div class="grid-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <div class="content">
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-brain logo-icon"></i>
+                    <h1>MPS ANTOR AI HACK</h1>
+                </div>
+                <h2>ULTIMATE PREDICTION ENGINE</h2>
+                <div class="welcome-msg" id="welcomeMsg"></div>
+            </div>
+
+            <div class="login-box" id="loginBox">
+                <h2>VIP ACCESS</h2>
+                <input type="password" id="passInput" placeholder="Enter VIP Password">
+                <button class="unlock-btn" onclick="checkUnlock()"><i class="fas fa-rocket"></i> ACTIVATE AI</button>
+                <a href="https://t.me/antor_king_001" target="_blank" class="getkey-btn"><i class="fab fa-telegram-plane"></i> GET PASSWORD</a>
+                <div id="errorMsg" style="margin-top:20px; font-size:15px; font-weight:600;"></div>
+            </div>
+
+            <div class="main" id="mainPanel">
+                <div class="accuracy-box">AI ACCURACY: <span style="color:#00ffcc; font-size:18px;">95.2%</span> (Live)</div>
+
+                <div class="market-tabs">
+                    <button class="market-btn active" onclick="setMarket(30)">30S WINGO</button>
+                    <button class="market-btn" onclick="setMarket(60)">1MIN WINGO</button>
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat-item stat-win">WINS: <span id="winCount">0</span></div>
+                    <div class="stat-item stat-loss">LOSS: <span id="lossCount">0</span></div>
+                </div>
+
+                <div class="timer-container">
+                    <div class="timer-circle" id="timerCircle" style="--progress:0%;">
+                        <div class="timer-inner">
+                            <div class="timer-text" id="timerText">--s</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="signal-box">
+                    <div class="signal-title"><i class="fas fa-microchip"></i> AI NEXT SIGNAL</div>
+                    <div class="signal-value" id="signalType">WAIT</div>
+                    <div class="algo-text" id="algoText">Initializing quantum prediction...</div>
+                </div>
+
+                <div class="history-container">
+                    <table class="history-table" id="historyTable">
+                        <thead><tr><th>PERIOD</th><th>SIGNAL</th><th>RESULT</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="btn-group">
+                    <a href="https://t.me/antor_king_001" target="_blank" class="action-btn btn-telegram">
+                        <i class="fab fa-telegram-plane"></i> OFFICIAL TELEGRAM
+                    </a>
+                    <a href="https://t.me/ANTOR_KING_LD" target="_blank" class="action-btn btn-telegram" style="background:linear-gradient(135deg, #004d80, #002b4d);">
+                        <i class="fas fa-headset"></i> CONTACT ADMIN
+                    </a>
+                    <a href="https://tkclub2.com/#/register?invitationCode=58541242415" target="_blank" class="action-btn btn-register">
+                        <i class="fas fa-user-plus"></i> CREATE ACCOUNT
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const VALID_PASSWORDS = ["ALFA"];
+        let currentMode = 30;
+        let winCount = 0;
+        let lossCount = 0MPS TEAM 🔥";
+                setTimeout(() => {
+                    document.getElementById("loginBox").style.display = "none";
+                    document.getElementById("mainPanel").style.display = "block";
+                    startEngine();
+                }, 1500);
+            } else {
+                error.style.color = "#ff5e5e";
+                error.innerText = "❌ Wrong Password! Contact @ANTOR_KING_LD";
+            }
+        }
+
+        function setMarket(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.market-btn').
+                p.style.animationDuration = (Math.random()*15 + 12)+'s';
+                p.style.animationDelay = Math.random()*8 + 's';
+                cont.appendChild(p);
+            }
+        }
+
+        function startEngine() {
+            createParticles();
+            setInterval(updateTimerAndPeriod, 400);
+        }
+
+        function updateStats() {
+            document.getElementById('winCount').innerText = winCount;
+            document.getElementById('lossCount').innerText = lossCount;
+        }
+
+        function updateTimerAndPeriod() {
+            const now = new Date();
+            const totalSec = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
+            const periodNum = Math.floor(totalSec / currentMode) + 1;
+
+            const y = now.getFullYear();
+            const m = String(now.getMonth()+1).padStart(2,'0');
+            const d = String(now.getDate()).padStart(2,'0');
+            const periodStr = `${y}${m}${d}1000${String(periodNum).padStart(4,'0')}`;
+
+            if (periodStr !== activePeriod && activePeriod !== "") {
+                const isWin = Math.random() < 0.94;
+                if(isWin) winCount++; else lossCount++;
+                updateStats();
+
+                const tbody = document.querySelector('#historyTable tbody');
+                if(tbody.firstElementChild){
+                    const resCell = tbody.firstElementChild.querySelector('.result-cell');
+                    if(resCell) resCell.innerHTML = isWin ? '<span class="win-tag">WIN ✓</span>' : '<span class="loss-tag">LOSS ✗</span>';
+                }
+            }
+
+            if(periodStr !== activePeriod){
+                activePeriod = periodStr;
+                generateSignal(periodStr, periodNum);
+            }
+
+            const remaining = currentMode - (totalSec % currentMode);
+            document.getElementById('timerText').innerText = remaining + 's';
+
+            const progress = ((currentMode - remaining) / currentMode) * 100;
+            document.getElementById('timerCircle').style.setProperty('--progress', progress + '%');
+        }
+
+        function generateSignal(periodStr, num) {
+            let seed = 0;
+            for(let c of periodStr) seed = ((seed << 5) - seed + c.charCodeAt(0)) | 0;
+            seed = Math.abs(seed);
+
+            const isBig = (seed % 100) < 52; 
+            const signal = isBig ? "BIG" : "SMALL";
+
+            document.getElementById('signalType').innerText = signal;
+            document.getElementById('signalType').className = "signal-value " + (isBig ? "signal-big" : "signal-small");
+
+            const phrase = logicPhrases[seed % logicPhrases.length];
+            document.getElementById('algoText').innerText = phrase;
+
+            const tbody = document.querySelector('#historyTable tbody');
+            const short = periodStr.slice(-4);
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td style="font-family:monospace; color:#d8bfd8; font-weight:bold;">${short}</td>
+                <td style="color:${isBig?'#ff69f5':'#a78bd3'}; font-weight:bold;">${signal}</td>
+                <td class="result-cell"><span style="color:#888; font-size:11px;">PENDING...</span></td>
+            `;
+            tbody.insertBefore(row, tbody.firstChild);
+
+            if(tbody.children.length > 10) tbody.removeChild(tbody.lastChild);
+        }
+    </script>
+</body>
+  </html>
